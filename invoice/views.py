@@ -40,7 +40,7 @@ def Invoice_Data(request):
 		c.execute("""
 				SELECT DISTINCT i.number,c.name,i.prefix,i.state,i.date from invoice_Invoice as i
 				inner join client_Client as c on c.id = i.client_id
-				where i.company_id = """+str(company.pk)+""" order by i.number desc limit 100
+				where i.company_id = """+str(company.pk)+""" order by i.number desc limit 50
 		""")
 		data = c.fetchall()
 

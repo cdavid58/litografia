@@ -15,4 +15,5 @@ class Translator:
 
 t= Translator()
 
-print(t.codificar('adriana'))
+print(t.decodificar('1100001,1100100,1110010,1101001,1100001,1101110,1100001'))
+print(t.decodificar('110001,111001,111000,110001'))

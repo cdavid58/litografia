@@ -20,10 +20,10 @@ def List_Client(request):
 	_data = [
 		{
 			'pk':i.pk,
-			'document':t.decodificar(str(i.identification_number)),
-			'name':t.decodificar(str(i.name)),
-			'phone':t.decodificar(str(i.phone)),
-			'email':t.decodificar(str(i.email))
+			'document':t.decodificar(str(i.identification_number)) if i.identification_number is not None and i.identification_number != '' else 'No tiene dato',
+			'name':t.decodificar(str(i.name)) if i.name is not None and i.name != "" else 'No tiene dato',
+			'phone':t.decodificar(str(i.phone)) if i.phone is not None and i.phone != "" else 'No tiene dato',
+			'email':t.decodificar(str(i.email)) if i.email is not None and i.email != "" else 'No tiene dato'
 		}for i in client
 	]
 	return render(request,'client/list_client.html',{'c':_data})

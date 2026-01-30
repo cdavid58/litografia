@@ -44,11 +44,15 @@
                             {% endfor %}
                         </select>
                     </div>
-                    <div id="fecha" class="col-md-4 col-12" style="display: none;">
+                    <div id="change_date" class="col-md-3 col-12">
+                        <h5 class="m-t-30">Asignar Fecha</h5>
+                        <input class="form-control change_date" value="{{date_today}}" type="date" id="example-date-input">
+                    </div>
+                     <div id="fecha" class="col-md-4 col-12" style="display: none;">
                         <h5 class="m-t-30">Fecha de Vencimiento</h5>
                         <input class="form-control vence" type="date" id="example-date-input">
                     </div>
-                    <div id="dias_vence_data" class="col-md-1 col-12">
+                    <div id="dias_vence_data" hidden class="col-md-1 col-12">
                         <h5 class="m-t-30">STOCK</h5>
                         <input class="form-control stock" type="text" disabled id="example-date-input">
                     </div>
@@ -195,24 +199,13 @@
         $("#letter_product").text("Cero Pesos")
 
         $(".vence").change(function(){
-            // var day1 = new Date();
-            // var day2 = new Date($(".vence").val());
-            // var difference= Math.abs(day2-day1);
-            // days = difference/(1000 * 3600 * 24)
-
-            // var days_vence = Math.round(days)
-
-            // var fecha1 = moment(day1);
-            // var fecha2 = moment(day2);
-
-            // console.log(fecha2.diff(fecha1, 'days'), ' dias de diferencia');
-
 
             $.ajax({
                 url:'{% url "Vence_Pos" %}',
                 data:{
+                    'change_date':$(".change_date").val(),
                     'date': $(".vence").val(),
-                    'days': {'date':$(".vence").val()}
+                    'days': {'date':$(".vence").val(),}
                 },success:function(data){
                     // $("#vences").val(days_vence)s
                 }
@@ -364,6 +357,13 @@
             }
             else if(code == 102){
                 $(".order").click()
+            }
+        })
+
+        $(".products_").keydown(function(e){
+            var code = (e.keyCode ? e.keyCode : e.which);
+            if(code==13){
+                $(".order").click();
             }
         })
 

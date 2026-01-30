@@ -4,7 +4,7 @@
 <div class="container-fluid">
     <div class="row bg-title">
         <div class="col-12 col-lg-3">
-            <h4 class="page-title">Edit Patient</h4> 
+            <h4 class="page-title">Edit Patient</h4>
         </div>
         <div class="col-12 col-lg-9">
             <a href="{% url 'List_Client' %}" class="btn btn-success pull-right m-l-20 btn-rounded btn-outline waves-effect waves-light">Todos los clientes</a>
@@ -16,6 +16,13 @@
             <div class="white-box">
                 <h3 class="box-title">Información Básica</h3>
                 <form id="information_B" method="post" class="form-material form-horizontal">{% csrf_token %}
+                    <div class="form-group">
+                        <label class="col-md-12" for="example-text">CC / NIT</span>
+                        </label>
+                        <div class="col-md-12">
+                            <input type="number" disabled id="example-text" name="nit" class="form-control" placeholder="enter your document identification" value="{{i.documentI}}">
+                        </div>
+                    </div>
                     <div class="form-group">
                         <label class="col-md-12" for="example-text">Nombre</span>
                         </label>
@@ -106,7 +113,7 @@
                             <input type="number" id="bdate" name="phone" class="form-control mydatepicker" value="{{i.phone}}">
                         </div>
                     </div>
-                    
+
 
                     <a href="javascript:void(0);" id="information_basic" class="btn btn-info waves-effect waves-light m-r-10">Actualizar</a>
                     <!-- <button type="reset" class="btn btn-inverse waves-effect waves-light">Cancelar</button> -->
@@ -117,7 +124,7 @@
 </div>
 <div class="col-lg-4 col-xs-12" hidden>
     <div class="white-box">
-        <img src="" alt="alert" class="img-responsive model_img" id="update_success"> 
+        <img src="" alt="alert" class="img-responsive model_img" id="update_success">
     </div>
 </div>
 {% endblock %}
@@ -125,7 +132,7 @@
 
 <script>
     $(document).ready(function(){
-            
+
         $("#information_basic").click(function(){
             $.ajax({
                 data:$("#information_B").serialize(),
@@ -139,9 +146,9 @@
                     console.log(x)
                     console.log(status+' complete')
                 }
-            })    
+            })
         })
-        
+
     })
 </script>
 

@@ -3,7 +3,7 @@ from .models import *
 
 class InvoiceAdmin(admin.ModelAdmin):
     list_filter = ('company',)
-    list_display = ['number','price','quanty']
+    list_display = ['pk','number','price','quanty']
     search_fields = ['number']
 
 admin.site.register(POS,InvoiceAdmin)

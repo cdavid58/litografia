@@ -35,7 +35,9 @@ def Create_POS(request):
 	data_inventory = [{'code':t.decodificar(str(i.code)),'name':t.decodificar(str(i.name))} for i in inventory]
 	pf = Payment_Form.objects.all()
 	ce = Consecutive_POS.objects.get(company = company).number
-	return render(request,'pos/create_invoice.html',{'client':data_client,'inventory':data_inventory,'cod_bars':company.cod_bars,'pf':pf,'ce':ce})
+	request.session['payment_form'] = 1
+	request.session['change_date'] = str(date.today())
+	return render(request,'pos/create_invoice.html',{'client':data_client,'inventory':data_inventory,'cod_bars':company.cod_bars,'pf':pf,'ce':ce,'date_today':str(date.today())})
 
 def a(sms):
 	return t.decodificar(str(sms))
@@ -82,6 +84,7 @@ def GetProducts_POS(request):
 def Vence_Pos(request):
 	if request.is_ajax():
 		print(request.GET.get('date'))
+		request.session['change_date'] = request.GET.get('change_date')
 		request.session['date_vence'] = request.GET.get('date')
 		request.session['days'] = request.GET.get('days')
 		return HttpResponse("")
@@ -111,7 +114,7 @@ def Save_Invoice_Pos(request):
 						price = t.codificar(str(j['Costo'])),
 						tax = t.codificar(str(j['Iva Val'])),
 						notes = t.codificar(str("No Hay")),
-						date = t.codificar(str(date.today())),
+						date = t.codificar(str(request.session['change_date'])),
 						ipo = t.codificar(str(j['ICO'])),
 						discount = t.codificar(str(j['Desc. Val'])),
 						client = Client.objects.get(pk = request.session['client']),
